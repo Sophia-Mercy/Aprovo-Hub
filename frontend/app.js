@@ -32,6 +32,7 @@ if (authForm) {
     const res = await fetch(`${API_URL}${endpoint}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
       body: JSON.stringify(body),
     });
 
@@ -67,7 +68,12 @@ if (document.getElementById('user-display') && user) {
   }
 }
 
-function logout() {
+async function logout() {
+  await fetch(`${API_URL}/auth/logout`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    credentials: 'include',
+  });
   localStorage.clear();
   window.location.href = 'index.html';
 }
@@ -81,6 +87,7 @@ if (tableBody) {
 async function loadRequests() {
   const res = await fetch(`${API_URL}/requests`, {
     headers: { Authorization: `Bearer ${token}` },
+    credentials: 'include',
   });
   const requests = await res.json();
 
@@ -124,6 +131,7 @@ async function updateStatus(id, status) {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
     },
+    credentials: 'include',
     body: JSON.stringify({ status }),
   });
 
@@ -151,6 +159,7 @@ if (newReqForm) {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
       },
+      credentials: 'include',
       body: JSON.stringify(body),
     });
 
