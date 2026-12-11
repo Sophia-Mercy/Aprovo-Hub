@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aprovo Hub - New Request</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">APROVO HUB</div>
+    <div class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="new-request.html" class="active">New Request</a>
+    </div>
+    <div class="user-info">
+      <span id="user-display"></span>
+      <button class="btn btn-outline" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container" style="max-width: 600px;">
+    <div class="card">
+      <h2 style="margin-bottom: 1.5rem;">Submit New Request</h2>
+      <form id="new-request-form">
+        <div class="form-group">
+          <label>Request Title</label>
+          <input type="text" id="req-title" required placeholder="Procurement of Office Laptops" />
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select id="req-category">
+            <option value="Hardware & IT">Hardware & IT</option>
+            <option value="Software">Software</option>
+            <option value="Travel">Travel</option>
+            <option value="Finance">Finance</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Priority</label>
+          <select id="req-priority">
+            <option value="Low">Low</option>
+            <option value="Normal" selected>Normal</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Estimated Cost (₹)</label>
+          <input type="number" id="req-cost" required placeholder="45000" />
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="req-desc" rows="3" required placeholder="Explain what you need and why"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Request</button>
+        <p class="note">Note: Creators cannot approve their own requests.</p>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

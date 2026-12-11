@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aprovo Hub - Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">APROVO HUB</div>
+    <div class="nav-links">
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="new-request.html" id="nav-new-request">New Request</a>
+    </div>
+    <div class="user-info">
+      <span id="user-display"></span>
+      <button class="btn btn-outline" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 style="margin-bottom: 1.5rem;">Dashboard & Approvals</h1>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <h3>Pending</h3>
+        <p id="count-pending">0</p>
+      </div>
+      <div class="summary-card">
+        <h3>Approved</h3>
+        <p id="count-approved">0</p>
+      </div>
+      <div class="summary-card">
+        <h3>Rejected</h3>
+        <p id="count-rejected">0</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>Requests</h2>
+        <a href="new-request.html" id="btn-new-request" class="btn btn-approve" style="text-decoration: none;">+ New Request</a>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Requester</th>
+            <th>Cost (₹)</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="requests-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
